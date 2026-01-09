@@ -5,7 +5,7 @@ mod structs;
 
 use std::{
     cell::RefCell,
-    mem,
+    mem, ptr,
     sync::{
         mpsc::{channel, Sender},
         Arc, Mutex,
@@ -164,7 +164,6 @@ impl TrayItemWindows {
             }
         }
         Ok(())
-
     }
 
     pub fn add_menu_item<F>(&mut self, label: &str, cb: F) -> Result<(), TIError>
@@ -287,7 +286,7 @@ impl TrayItemWindows {
                 LR_DEFAULTCOLOR,
             );
 
-            if handle == 0 {
+            if handle == ptr::null_mut() {
                 return Err(get_win_os_error("Error setting icon from resource"));
             }
 
