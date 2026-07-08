@@ -34,12 +34,10 @@ features = [
 ]
 
 [target.'cfg(target_os="macos")'.dependencies]
-cocoa = "0.25"
-objc = "0.2"
-core-graphics = "0.23"
-objc-foundation = "0.1"
-objc_id = "0.1"
 libc = "0.2"
+objc2 = "0.6.4"
+objc2-foundation = "0.3.2"
+objc2-app-kit = { version = "0.3.2", features = ["NSApplication", "NSImage", "NSMenu", "NSResponder"] }
 
 [profile.release]
 strip = true
